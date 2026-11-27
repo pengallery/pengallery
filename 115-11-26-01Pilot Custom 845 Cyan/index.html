@@ -44,6 +44,47 @@
       color: var(--ivory-primary);
     }
 
+    /* ===== 全站圖片防下載、防拖曳與防手機長按保護（永久鐵律） ===== */
+    img,
+    .hero-showcase,
+    .hero-cover-stage,
+    .hero-cover-img,
+    .gallery-pure-wrap,
+    .gallery-pure-list,
+    .gallery-plate,
+    .lightbox-modal,
+    .lightbox-stage,
+    .lightbox-img,
+    .img-protect-shield,
+    .lightbox-shield {
+      -webkit-touch-callout: none !important;
+      -webkit-user-select: none !important;
+      -moz-user-select: none !important;
+      -ms-user-select: none !important;
+      user-select: none !important;
+      -webkit-user-drag: none !important;
+    }
+
+    img {
+      pointer-events: none;
+    }
+
+    .img-protect-shield {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: rgba(0, 0, 0, 0);
+      cursor: zoom-in;
+    }
+
+    .lightbox-shield {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: rgba(0, 0, 0, 0);
+      touch-action: none;
+    }
+
     /* ===== 左上角漢堡選單按鈕 ===== */
     .menu-trigger {
       position: fixed;
@@ -288,6 +329,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: zoom-in;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .hero-cover-img {
@@ -473,6 +516,7 @@
     }
 
     .gallery-plate {
+      position: relative;
       width: 100%;
       background: var(--bg-vitrine);
       border: 1px solid rgba(201, 168, 106, 0.15);
@@ -884,7 +928,7 @@
     }
   </style>
 </head>
-<body>
+<body oncontextmenu="return false;">
 
   <!-- 左上角 ☰ 漢堡選單按鈕 -->
   <button id="menuTrigger" class="menu-trigger" type="button" aria-label="開啟選單" title="開啟鑑賞選單">☰</button>
@@ -941,8 +985,9 @@
     <section id="view-home" class="view-section active">
       <div class="hero-showcase">
         <div id="heroAmbient" class="hero-ambient-bg" style="background-image: url('web_images/00_cover.jpg');"></div>
-        <div class="hero-cover-stage">
-          <img id="heroCoverImg" class="hero-cover-img" src="web_images/00_cover.jpg" alt="Pilot Custom 845 紺青" />
+        <div id="heroCoverStage" class="hero-cover-stage">
+          <img id="heroCoverImg" class="hero-cover-img" src="web_images/00_cover.jpg" alt="Pilot Custom 845 紺青" draggable="false" oncontextmenu="return false;" />
+          <div class="img-protect-shield" aria-hidden="true"></div>
         </div>
         <div class="hero-vignette"></div>
         <div class="hero-content">
@@ -964,13 +1009,13 @@
     <section id="view-gallery" class="view-section" aria-label="筆身之美">
       <div class="gallery-pure-wrap">
         <div id="galleryList" class="gallery-pure-list">
-          <div class="gallery-plate"><img src="web_images/00_cover.jpg" alt="" loading="eager" decoding="async" /></div>
-          <div class="gallery-plate"><img src="web_images/845kon.jpg" alt="" loading="eager" decoding="async" /></div>
-          <div class="gallery-plate"><img src="web_images/20260807_122154%281%29.jpg" alt="" loading="eager" decoding="async" /></div>
-          <div class="gallery-plate"><img src="web_images/custom845_mainphoto.jpg" alt="" loading="lazy" decoding="async" /></div>
-          <div class="gallery-plate"><img src="web_images/fkv_88sr_l_slant.jpg" alt="" loading="lazy" decoding="async" /></div>
-          <div class="gallery-plate"><img src="web_images/penpen-avenue_fkv-88sr-l-m_i_20250708112108.jpeg" alt="" loading="lazy" decoding="async" /></div>
-          <div class="gallery-plate"><img src="web_images/urushi.jpg" alt="" loading="lazy" decoding="async" /></div>
+          <div class="gallery-plate"><img src="web_images/00_cover.jpg" alt="" loading="eager" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/845kon.jpg" alt="" loading="eager" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/20260807_122154%281%29.jpg" alt="" loading="eager" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/custom845_mainphoto.jpg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/fkv_88sr_l_slant.jpg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/penpen-avenue_fkv-88sr-l-m_i_20250708112108.jpeg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/urushi.jpg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
         </div>
       </div>
     </section>
@@ -1080,7 +1125,8 @@
     <button id="lbNext" class="lb-btn lb-next" type="button" aria-label="下一張">›</button>
 
     <div id="lightboxStage" class="lightbox-stage">
-      <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+      <img id="lightboxImg" class="lightbox-img" src="" alt="" draggable="false" oncontextmenu="return false;" />
+      <div id="lightboxShield" class="lightbox-shield" aria-hidden="true"></div>
     </div>
 
     <div class="lb-toolbar">
@@ -1098,6 +1144,19 @@
     window.GALLERY_DATA = {"penName":"Pilot Custom 845 紺青","catalogCode":"115-11-26-01","copyModelText":"115-11-26-01 Pilot Custom 845 紺青","statusBadge":"全新商品","coverImage":"web_images/00_cover.jpg","images":["web_images/00_cover.jpg","web_images/845kon.jpg","web_images/20260807_122154%281%29.jpg","web_images/custom845_mainphoto.jpg","web_images/fkv_88sr_l_slant.jpg","web_images/penpen-avenue_fkv-88sr-l-m_i_20250708112108.jpeg","web_images/urushi.jpg"]};
 
     (function () {
+      /* ===== 全站圖片防下載、防右鍵、防拖曳與防手機長按保護 ===== */
+      document.addEventListener('contextmenu', function (e) {
+        e.preventDefault();
+        return false;
+      }, true);
+
+      document.addEventListener('dragstart', function (e) {
+        if (e.target && (e.target.tagName === 'IMG' || (e.target.closest && e.target.closest('.hero-cover-stage, .gallery-plate, .lightbox-modal')))) {
+          e.preventDefault();
+          return false;
+        }
+      }, true);
+
       var data = window.GALLERY_DATA || {};
       var images = Array.isArray(data.images) ? data.images : [];
 
@@ -1307,9 +1366,10 @@
         })(p);
       }
 
-      var heroCoverImg = document.getElementById('heroCoverImg');
-      if (heroCoverImg) {
-        heroCoverImg.addEventListener('click', function () {
+      var heroCoverStage = document.getElementById('heroCoverStage');
+      var heroCoverClickTarget = heroCoverStage || document.getElementById('heroCoverImg');
+      if (heroCoverClickTarget) {
+        heroCoverClickTarget.addEventListener('click', function () {
           var coverIdx = images.indexOf(data.coverImage);
           openLightbox(coverIdx >= 0 ? coverIdx : 0);
         });
@@ -1392,6 +1452,9 @@
       }
 
       lbStage.addEventListener('touchstart', function (e) {
+        if (e.cancelable) {
+          e.preventDefault();
+        }
         activeTouches = e.touches.length;
         if (e.touches.length === 2) {
           e.preventDefault();
