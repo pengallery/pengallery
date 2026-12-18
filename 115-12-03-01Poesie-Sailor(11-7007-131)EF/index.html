@@ -36,7 +36,6 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
-      selection-background-color: var(--gold-primary);
     }
 
     ::selection {
@@ -67,6 +66,12 @@
 
     img {
       pointer-events: none;
+    }
+
+    .hero-cover-stage,
+    .gallery-plate,
+    .img-protect-shield {
+      touch-action: pan-y pinch-zoom;
     }
 
     .img-protect-shield {
@@ -318,6 +323,8 @@
       background-position: center;
       filter: blur(42px) brightness(0.28) saturate(1.12);
       transform: scale(1.08);
+      will-change: transform;
+      contain: strict;
       z-index: 0;
       pointer-events: none;
     }
@@ -556,6 +563,9 @@
       align-items: center;
       justify-content: center;
       cursor: zoom-in;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 360px;
+      contain: layout style;
       transition: border-color 0.28s ease, transform 0.28s var(--transition-smooth), box-shadow 0.28s ease;
       -webkit-tap-highlight-color: transparent;
     }
@@ -961,7 +971,7 @@
 <body oncontextmenu="return false;">
 
   <!-- 左上角 ☰ 漢堡選單按鈕 -->
-  <button id="menuTrigger" class="menu-trigger" type="button" aria-label="開啟選單" title="開啟鑑賞選單">☰</button>
+  <button id="menuTrigger" class="menu-trigger" type="button" aria-label="開啟選單" aria-expanded="false" title="開啟鑑賞選單">☰</button>
 
   <!-- 側邊滑出選單背景遮罩與主體 -->
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
@@ -1016,7 +1026,7 @@
       <div class="hero-showcase">
         <div id="heroAmbient" class="hero-ambient-bg" style="background-image: url('web_images/00_cover.jpg');"></div>
         <div id="heroCoverStage" class="hero-cover-stage">
-          <img id="heroCoverImg" class="hero-cover-img" src="web_images/00_cover.jpg" alt="日本東京 Poesie 文具（Poesie Bungu）&#215; SAILOR 寫樂 店鋪原創限定款「花びら餅（Hanabiramochi／花瓣餅）」21K 金 EF 尖（型號：11-7007-131）" draggable="false" oncontextmenu="return false;" />
+          <img id="heroCoverImg" class="hero-cover-img" src="web_images/00_cover.jpg" alt="日本東京 Poesie 文具（Poesie Bungu）&#215; SAILOR 寫樂 店鋪原創限定款「花びら餅（Hanabiramochi／花瓣餅）」21K 金 EF 尖（型號：11-7007-131）" width="1350" height="1800" fetchpriority="high" decoding="async" draggable="false" oncontextmenu="return false;" />
           <div class="img-protect-shield" aria-hidden="true"></div>
         </div>
         <div class="hero-vignette"></div>
@@ -1040,26 +1050,26 @@
       <div class="gallery-pure-wrap">
         <div class="gallery-source-note jhenghei-strict"><div class="gallery-source-note-title">圖片說明｜PHOTO CREDIT</div><div class="gallery-source-note-body">※ 部份圖片上有標明 Poesie 浮水印的圖片是摘錄自日本官網（包含脫蓋全筆照、21K 金專屬花瓣餅雕刻筆尖與天冠「菓」字特寫等），謹供藏家完整鑑賞未拆封全新品之筆尖雕刻與內部結構細節參考。</div></div>
         <div id="galleryList" class="gallery-pure-list">
-          <div class="gallery-plate"><img src="web_images/00_cover.jpg" alt="" loading="eager" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
-          <div class="gallery-plate"><img src="web_images/20261202_204831.jpg" alt="" loading="eager" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
-          <div class="gallery-plate"><img src="web_images/20261202_204849.jpg" alt="" loading="eager" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
-          <div class="gallery-plate"><img src="web_images/20261202_204902.jpg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
-          <div class="gallery-plate"><img src="web_images/20261202_205010.jpg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
-          <div class="gallery-plate"><img src="web_images/20261202_205036.jpg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
-          <div class="gallery-plate"><img src="web_images/20261202_205050.jpg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
-          <div class="gallery-plate"><img src="web_images/20261202_205112.jpg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
-          <div class="gallery-plate"><img src="web_images/20261202_205128.jpg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
-          <div class="gallery-plate"><img src="web_images/20261202_205321.jpg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
-          <div class="gallery-plate"><img src="web_images/20261202_205327.jpg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
-          <div class="gallery-plate"><img src="web_images/20261202_205351.jpg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
-          <div class="gallery-plate"><img src="web_images/20261202_205437.jpg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
-          <div class="gallery-plate"><img src="web_images/20261202_205457.jpg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
-          <div class="gallery-plate"><img src="web_images/20261202_205508.jpg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
-          <div class="gallery-plate"><img src="web_images/20261202_205526.jpg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
-          <div class="gallery-plate"><img src="web_images/20261202_205552.jpg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
-          <div class="gallery-plate"><img src="web_images/20261202_205622.jpg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
-          <div class="gallery-plate"><img src="web_images/20261202_205644.jpg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
-          <div class="gallery-plate"><img src="web_images/20261202_205656.jpg" alt="" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/00_cover.jpg" alt="" width="1350" height="1800" loading="eager" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/20261202_204831.jpg" alt="" width="1800" height="1350" loading="eager" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/20261202_204849.jpg" alt="" width="1800" height="1350" loading="eager" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/20261202_204902.jpg" alt="" width="1800" height="1350" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/20261202_205010.jpg" alt="" width="1800" height="1350" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/20261202_205036.jpg" alt="" width="1800" height="1350" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/20261202_205050.jpg" alt="" width="1350" height="1800" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/20261202_205112.jpg" alt="" width="1800" height="1350" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/20261202_205128.jpg" alt="" width="1350" height="1800" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/20261202_205321.jpg" alt="" width="1350" height="1800" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/20261202_205327.jpg" alt="" width="1350" height="1800" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/20261202_205351.jpg" alt="" width="1800" height="1350" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/20261202_205437.jpg" alt="" width="1350" height="1800" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/20261202_205457.jpg" alt="" width="1350" height="1800" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/20261202_205508.jpg" alt="" width="1350" height="1800" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/20261202_205526.jpg" alt="" width="1350" height="1800" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/20261202_205552.jpg" alt="" width="1350" height="1800" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/20261202_205622.jpg" alt="" width="1350" height="1800" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/20261202_205644.jpg" alt="" width="1350" height="1800" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
+          <div class="gallery-plate"><img src="web_images/20261202_205656.jpg" alt="" width="1350" height="1800" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" /><span class="img-protect-shield" aria-hidden="true"></span></div>
         </div>
       </div>
     </section>
@@ -1203,6 +1213,13 @@
         }
       }, true);
 
+      document.addEventListener('selectstart', function (e) {
+        if (e.target && e.target.closest && e.target.closest('.hero-cover-stage, .gallery-plate, .lightbox-modal')) {
+          e.preventDefault();
+          return false;
+        }
+      }, true);
+
       var data = window.GALLERY_DATA || {};
       var images = Array.isArray(data.images) ? data.images : [];
 
@@ -1217,11 +1234,13 @@
       function openDrawer() {
         sidebarDrawer.classList.add('open');
         drawerBackdrop.classList.add('open');
+        menuTrigger.setAttribute('aria-expanded', 'true');
       }
 
       function closeDrawer() {
         sidebarDrawer.classList.remove('open');
         drawerBackdrop.classList.remove('open');
+        menuTrigger.setAttribute('aria-expanded', 'false');
       }
 
       function switchView(targetId) {
@@ -1232,7 +1251,7 @@
           drawerLinks[j].classList.toggle('active', drawerLinks[j].getAttribute('data-target') === targetId);
         }
         closeDrawer();
-        window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+        window.scrollTo(0, 0);
       }
 
       menuTrigger.addEventListener('click', openDrawer);
@@ -1382,12 +1401,25 @@
         renderTransform();
       }
 
+      var preloadedUrls = {};
+      function preloadImage(url) {
+        if (!url || preloadedUrls[url]) return;
+        preloadedUrls[url] = true;
+        var img = new Image();
+        img.decoding = 'async';
+        img.src = url;
+      }
+
       function showLightboxImage(idx) {
         if (!images.length) return;
         currentIndex = (idx + images.length) % images.length;
         resetZoom();
         lbImg.src = images[currentIndex];
         lbCounter.textContent = (currentIndex + 1) + ' / ' + images.length;
+        if (images.length > 1) {
+          preloadImage(images[(currentIndex + 1) % images.length]);
+          preloadImage(images[(currentIndex - 1 + images.length) % images.length]);
+        }
       }
 
       function openLightbox(idx) {
@@ -1532,9 +1564,17 @@
         if (e.touches.length === 2) {
           e.preventDefault();
           var dist = getTouchDist(e.touches[0], e.touches[1]);
+          var midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+          var midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+          if (scale > 1.01) {
+            panX += (midX - pinchCenterX);
+            panY += (midY - pinchCenterY);
+          }
+          pinchCenterX = midX;
+          pinchCenterY = midY;
           if (pinchStartDist > 0) {
             var nextScale = pinchStartScale * (dist / pinchStartDist);
-            zoomAtPoint(nextScale, pinchCenterX, pinchCenterY);
+            zoomAtPoint(nextScale, midX, midY);
           }
         } else if (e.touches.length === 1 && scale > 1.02) {
           e.preventDefault();
@@ -1545,7 +1585,13 @@
       }, { passive: false });
 
       lbStage.addEventListener('touchend', function (e) {
-        if (activeTouches === 1 && e.touches.length === 0 && scale <= 1.02) {
+        if (activeTouches === 2 && e.touches.length === 1) {
+          pinchStartDist = 0;
+          touchStartX = e.touches[0].clientX - panX;
+          touchStartY = e.touches[0].clientY - panY;
+          swipeStartX = e.touches[0].clientX;
+          swipeStartY = e.touches[0].clientY;
+        } else if (activeTouches === 1 && e.touches.length === 0 && scale <= 1.02) {
           var changed = e.changedTouches[0];
           if (changed) {
             var dx = changed.clientX - swipeStartX;
